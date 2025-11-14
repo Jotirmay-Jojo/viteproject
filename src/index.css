@@ -1,0 +1,47 @@
+/* parent becomes a flex row, with gap and wrap for responsiveness */
+.parent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;            /* spacing between cards (use instead of margin on each card) */
+  padding: 20px;
+  justify-content: flex-start; /* or center / space-around as you like */
+}
+
+/* each card keeps a fixed width but doesn't force full row */
+.Card {
+  background-color: beige;
+  border-radius: 10px;
+  /* remove big margin if using gap */
+  /* margin: 20px; */
+  padding: 20px;
+  width: 300px;
+  border: 1px solid white;
+  text-align: center;
+
+  /* make flex children not grow/shrink unexpectedly */
+  flex: 0 0 300px;      /* flex-grow:0, flex-shrink:0, base width 300px */
+  box-sizing: border-box;
+}
+
+/* other styles unchanged */
+.Card p { margin: 20px; }
+
+.Card img {
+  height: 140px;
+  width: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.Card button {
+  padding: 10px 20px;
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 5px;
+}
+
+/* optional: responsive smaller screens */
+@media (max-width: 640px) {
+  .Card { flex: 0 0 100%; width: 100%; }
+}
